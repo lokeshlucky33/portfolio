@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lokesh Beesetti — Portfolio</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #111827;
+        --text: #e5e7eb;
+        --muted: #94a3b8;
+        --accent: #f59e0b;
+        --link: #60a5fa;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background: linear-gradient(135deg, #0b1022 0%, var(--bg) 100%);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: rgba(17, 24, 39, 0.7);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      }
+
+      .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+      }
+
+      .brand { font-weight: 700; letter-spacing: 0.3px; }
+
+      nav a {
+        color: var(--text);
+        text-decoration: none;
+        margin-left: 16px;
+        opacity: 0.85;
+      }
+
+      nav a:hover { opacity: 1; color: var(--accent); }
+
+      .hero {
+        padding: 56px 0 24px;
+        text-align: center;
+      }
+
+      .hero h1 { font-size: 40px; margin: 0 0 8px; }
+      .hero p { color: var(--muted); margin: 0; }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+        padding: 32px 0 56px;
+      }
+
+      .section-title { font-size: 28px; margin: 24px 0 8px; }
+      .section-sub { color: var(--muted); margin: 0 0 12px; }
+
+      .tags { display: flex; flex-wrap: wrap; gap: 10px; padding: 8px 0 24px; }
+      .tag {
+        background: rgba(148, 163, 184, 0.12);
+        border: 1px solid rgba(148, 163, 184, 0.2);
+        color: var(--text);
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 14px;
+        line-height: 1;
+      }
+
+      .card {
+        grid-column: span 12;
+        background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+        border: 1px solid rgba(148, 163, 184, 0.15);
+        border-radius: 12px;
+        padding: 20px;
+      }
+
+      @media (min-width: 700px) {
+        .card { grid-column: span 6; }
+      }
+
+      @media (min-width: 1000px) {
+        .card { grid-column: span 4; }
+      }
+
+      .card h3 { margin: 0 0 8px; }
+      .card p { margin: 0 0 12px; color: var(--muted); }
+      .card a { color: var(--link); text-decoration: none; }
+      .card a:hover { text-decoration: underline; }
+
+      /* Experience/Education list */
+      .list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      @media (min-width: 700px) {
+        .list { grid-template-columns: 1fr 1fr; }
+      }
+
+      /* Contact form */
+      .form {
+        display: grid;
+        gap: 12px;
+      }
+      .input, .textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: rgba(255,255,255,0.02);
+        color: var(--text);
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #111827;
+        border: none;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .btn:hover { filter: brightness(0.95); }
+
+      /* Skip link */
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: auto;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .skip-link:focus {
+        left: 16px;
+        top: 16px;
+        width: auto;
+        height: auto;
+        padding: 8px 12px;
+        background: #111827;
+        color: var(--text);
+        border-radius: 6px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+      }
+
+      /* Theme toggle */
+      .toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      footer {
+        border-top: 1px solid rgba(148, 163, 184, 0.15);
+        color: var(--muted);
+        padding: 24px 0 56px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header>
+      <div class="container nav">
+        <div class="brand">Lokesh Beesetti</div>
+        <nav>
+          <a href="#main">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <section class="hero">
+        <h1>Lokesh Beesetti</h1>
+        <p>ECE student skilled in Python, AWS, DevOps, and EDA tools, building practical cloud and ML solutions.</p>
+      </section>
+
+      <section>
+        <h2 class="section-title">About</h2>
+        <div class="card">
+          <p>
+            I am an Electronics and Communication Engineering (ECE) student with hands-on experience across software and embedded toolchains. My core skills include Python, AWS cloud, DevOps practices, and MATLAB, along with ECE design tools like Cadence and Vivado.
+          </p>
+          <p>
+            I recently built <strong>Woof Boot</strong>, an image recognition system for dog skin diseases that recommends treatments and integrates an AWS Lex chatbot for interactive guidance.
+          </p>
+          <p>
+            I enjoy applying cloud and ML services to solve real-world problems and I’m open to opportunities in cloud, DevOps, and applied ML.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Skills</h2>
+        <p class="section-sub">Core technologies and ECE toolchain</p>
+        <div class="tags" aria-label="Skills and tools">
+          <span class="tag">Python</span>
+          <span class="tag">AWS</span>
+          <span class="tag">DevOps</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">Cadence</span>
+          <span class="tag">Vivado</span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Experience & Education</h2>
+        <div class="list">
+          <div class="card">
+            <h3>AWS/DevOps Trainee</h3>
+            <p>Hands-on with AWS services, CI/CD, and chatbot integration with Amazon Lex.</p>
+          </div>
+          <div class="card">
+            <h3>B.Tech, Electronics and Communication Engineering</h3>
+            <p>Coursework across signal processing, digital systems, and embedded design.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-sub">Ways to reach me</p>
+        <div class="card" role="contentinfo">
+          <h3>Phone</h3>
+          <p>
+            <a href="tel:7287955374" style="color: var(--text); text-decoration: none;">+91 72879 55374</a>
+          </p>
+          <h3>Email</h3>
+          <p>
+            <a href="mailto:drakediego58@gmail.com" style="color: var(--text); text-decoration: none;">drakediego58@gmail.com</a>
+          </p>
+          <h3>Social</h3>
+          <p>
+            <a href="https://www.linkedin.com/in/lokesh-beesetti-997268302" target="_blank" rel="noopener noreferrer" style="color: var(--link); text-decoration: none;">LinkedIn</a>
+            ·
+            <a href="https://github.com/lokeshlucky33" target="_blank" rel="noopener noreferrer" style="color: var(--link); text-decoration: none;">GitHub</a>
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="contact-form-title">
+        <h2 id="contact-form-title" class="section-title">Send a message</h2>
+        <div class="card">
+          <form class="form" method="get" action="thankyou.html">
+            <label>
+              <span>Name</span>
+              <input class="input" type="text" name="name" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input class="input" type="email" name="email" required />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea class="textarea" name="message" rows="4" required></textarea>
+            </label>
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="projects" class="grid">
+        <article class="card">
+          <h3>Woof Boot</h3>
+          <p>Image recognition system for dog skin diseases that suggests treatments. Integrated an AWS Lex chatbot for guided cures and Q&A. Built on AWS cloud with DevOps tooling.</p>
+          <div class="tags" aria-label="Technologies used">
+            <span class="tag">AWS</span>
+            <span class="tag">Amazon Lex</span>
+            <span class="tag">Image Recognition</span>
+            <span class="tag">DevOps</span>
+            <span class="tag">Cloud</span>
+          </div>
+          <a href="https://www.linkedin.com/posts/surya-nulu-6b50b5317_learning-techgrowth-cloudbot-activity-7219308499841822720-oOBN?utm_source=social_share_send&utm_medium=member_desktop_web&rcm=ACoAAE1H2YMBVgjriyQkNo7lwM0khjZlvEiPdHc" target="_blank" rel="noopener noreferrer">Case study</a>
+        </article>
+
+        <article class="card">
+          <h3>Concept: Cloud Cost Optimizer</h3>
+          <p>Prototype tool to analyze AWS usage and recommend right-sizing, storage tiering, and scheduling to cut monthly costs.</p>
+          <div class="tags" aria-label="Technologies used">
+            <span class="tag">AWS</span>
+            <span class="tag">Cost Explorer</span>
+            <span class="tag">Lambda</span>
+            <span class="tag">Python</span>
+          </div>
+          <a href="#">Design notes</a>
+        </article>
+
+        <article class="card">
+          <h3>Concept: ECE FPGA Image Pipeline</h3>
+          <p>Image preprocessing pipeline on FPGA (thresholding, edge detection) designed in Vivado; compares latency vs. CPU.</p>
+          <div class="tags" aria-label="Technologies used">
+            <span class="tag">Vivado</span>
+            <span class="tag">Verilog</span>
+            <span class="tag">MATLAB</span>
+          </div>
+          <a href="#">Design notes</a>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        © <span id="year"></span> Lokesh Beesetti
+        <span style="float:right" class="toggle">
+          <label for="theme-toggle">Theme</label>
+          <input id="theme-toggle" type="checkbox" aria-label="Toggle dark/light" />
+        </span>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      const toggle = document.getElementById('theme-toggle');
+      const stored = localStorage.getItem('theme');
+      if (stored === 'light') {
+        document.documentElement.style.setProperty('--bg', '#f8fafc');
+        document.documentElement.style.setProperty('--card', '#ffffff');
+        document.documentElement.style.setProperty('--text', '#0f172a');
+        document.documentElement.style.setProperty('--muted', '#475569');
+        document.body.style.background = 'linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%)';
+        toggle.checked = true;
+      }
+      toggle.addEventListener('change', () => {
+        const light = toggle.checked;
+        if (light) {
+          document.documentElement.style.setProperty('--bg', '#f8fafc');
+          document.documentElement.style.setProperty('--card', '#ffffff');
+          document.documentElement.style.setProperty('--text', '#0f172a');
+          document.documentElement.style.setProperty('--muted', '#475569');
+          document.body.style.background = 'linear-gradient(135deg, #e2e8f0 0%, #f8fafc 100%)';
+          localStorage.setItem('theme', 'light');
+        } else {
+          document.documentElement.style.setProperty('--bg', '#0f172a');
+          document.documentElement.style.setProperty('--card', '#111827');
+          document.documentElement.style.setProperty('--text', '#e5e7eb');
+          document.documentElement.style.setProperty('--muted', '#94a3b8');
+          document.body.style.background = 'linear-gradient(135deg, #0b1022 0%, var(--bg) 100%)';
+          localStorage.setItem('theme', 'dark');
+        }
+      });
+    </script>
+  </body>
+  </html>
+
